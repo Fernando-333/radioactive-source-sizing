@@ -132,6 +132,8 @@ button:hover {
     border-radius: 6px;
     font-size: 14px;
     overflow-wrap: anywhere;
+    white-space: pre-line;
+    line-height: 1.8;
 }
 
 footer {
