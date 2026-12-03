@@ -1,1 +1,65 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radioactive Source Sizing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Radioactive Source Sizing</h1>
+        <p>Industrial Gamma Density Measurement</p>
+        <span>Version 0.1</span>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>Source Activity Calculation</h2>
+            <p>Preliminary radioactive source sizing</p>
+
+            <label for="dose">Target dose rate (µSv/h)</label>
+            <input type="number" id="dose" value="0.5" min="0" step="any">
+
+            <label for="distance">Source-detector distance (m)</label>
+            <input type="number" id="distance" value="0.71915" min="0.0001" step="any">
+
+            <label for="gamma">Gamma constant (µSv·m²/h·mCi)</label>
+            <input type="number" id="gamma" value="3.55" min="0.0001" step="any">
+
+            <h3>Attenuating materials</h3>
+
+            <label for="steel">Steel attenuation exponent (µ × x)</label>
+            <input type="number" id="steel" value="1.02528" min="0" step="any">
+
+            <label for="product">Product attenuation exponent (µ × x)</label>
+            <input type="number" id="product" value="1.2457" min="0" step="any">
+
+            <button onclick="calculateActivity()">Calculate activity</button>
+        </section>
+
+        <section class="panel result">
+            <h2>Calculation Result</h2>
+            <p>Theoretical source activity</p>
+            <div id="activity">— mCi</div>
+            <p id="status">Enter the parameters and calculate.</p>
+
+            <h3>Applied equation</h3>
+            <p>A = (D × r² / Γ) × exp(Σ µᵢxᵢ)</p>
+
+            <h3>Calculation breakdown</h3>
+            <div id="breakdown">Results will appear here.</div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Preliminary engineering calculation · Cs-137</p>
+        <p>Not for operational source selection or radiation safety approval.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
